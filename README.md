@@ -1,4 +1,6 @@
-# 23VM Beat Foundry 3.0 — complete source export
+# 23VM Beat Foundry 4.0
+
+Built on the 3.0 source below. New in 4.0: `producer-engine-v4.js` (recorded instruments, genre rules, melody, mix, MIDI), `sound-bank.js` (loads notes), `page-kit.js` (saving and questions), `sounds/` (see CREDITS.md). Beats saved in 3.0 still render with the 3.0 engine.
 
 **Published revision:** Site version 17 (application version 3.0).  
 **Exact source commit:** d22bedb372110a4522a67c52d82dadcd27852e11  

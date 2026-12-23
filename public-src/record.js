@@ -8,10 +8,10 @@ async function persist(){if(!db)return;try{await S.write(db,'session',[['beat',b
 function showTakes(){let s=$('takeList');s.replaceChildren();if(!takes.length)s.add(new Option('No recordings yet',''));for(let t of takes)s.add(new Option(t.name,t.id));s.value=active;S.audio($('voiceAudio'),voice()||null);update()}
 function addTake(blob,name){takes.push({blob,name,id:crypto.randomUUID()});active=takes.at(-1).id;invalidate();showTakes();$('recordStatus').textContent='Take ready. Listen or record another.';persist()}
 function setBeat(blob,title){beat={blob,title,id:crypto.randomUUID()};takes=[];active='';projectId=null;invalidate();S.audio($('beatAudio'),blob);$('beatTitle').textContent=title;$('songTitle').value=title;$('recordStatus').textContent='Beat ready. Record your voice.';showTakes();persist()}
-async function demo(path,title){if(takes.length&&!confirm('Replace current draft and takes? Save the song first to keep it.'))return;busy=true;update();try{let r=await fetch(path);if(!r.ok)throw Error('Beat could not load');setBeat(await r.blob(),title)}catch(e){$('recordStatus').textContent=e.message}finally{busy=false;update()}}
+async function demo(path,title){if(takes.length&&!await askFirst('Replace current draft and takes? Save the song first to keep it.'))return;busy=true;update();try{let r=await fetch(path);if(!r.ok)throw Error('Beat could not load');setBeat(await r.blob(),title)}catch(e){$('recordStatus').textContent=e.message}finally{busy=false;update()}}
 for(let [id,p] of Object.entries(S.presets))$('preset').add(new Option(p[0],id));
 $('west').onclick=()=>demo('audio/southside-cruise.mp3','Southside Cruise');$('night').onclick=()=>demo('audio/night-drive.mp3','Night Drive');
-$('beatUpload').onchange=e=>{let f=e.target.files[0];if(f&&(!takes.length||confirm('Replace the current draft?')))setBeat(f,f.name.replace(/\.[^.]+$/,''));e.target.value=''};
+$('beatUpload').onchange=async e=>{let f=e.target.files[0];if(f&&(!takes.length||await askFirst('Replace the current draft?')))setBeat(f,f.name.replace(/\.[^.]+$/,''));e.target.value=''};
 $('voiceUpload').onchange=e=>{let f=e.target.files[0];if(f)addTake(f,f.name);e.target.value=''};
 $('takeList').onchange=()=>{active=$('takeList').value;invalidate();showTakes();persist()};
 function clean(){cancelAnimationFrame(raf);ctx?.close().catch(()=>{});ctx=null;stream?.getTracks().forEach(t=>t.stop());stream=null;$('beatAudio').pause();$('meter').style.width='0%'}

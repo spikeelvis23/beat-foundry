@@ -2,8 +2,8 @@ from pathlib import Path
 import json,base64
 root=Path('.')
 d=Path('public-src')
-files=[p for p in d.glob('*') if p.suffix in ('.html','.css','.js')]+list((d/'audio').glob('*.mp3'))+list((d/'samples').glob('*.mp3'))
-types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mp3':'audio/mpeg'}
+files=[p for p in d.glob('*') if p.suffix in ('.html','.css','.js')]+list((d/'audio').glob('*.mp3'))+list((d/'samples').glob('*.mp3'))+list((d/'sounds').glob('*.mp3'))+[d/'sounds/bank.json']
+types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mp3':'audio/mpeg','.json':'application/json'}
 assets={}
 for p in files:
   assets['/'+str(p.relative_to(d))]=[types[p.suffix],base64.b64encode(p.read_bytes()).decode()]
