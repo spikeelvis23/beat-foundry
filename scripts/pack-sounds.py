@@ -40,6 +40,7 @@ tuned('guitar',G('karoryfer.shinyguitar/Samples/electric/*vl*_2.wav') or G('karo
 tuned('muted',G('karoryfer.black-and-green-guitars/Samples/black/stac/*rr1.wav'),.8,0,1)
 for sec,p in(('Cello Section/susvib','cello'),('Viola Section/susvib','viola'),('Violin Section/susVib','violin')): tuned(p,G(V+'Strings/'+sec+'/*.wav'),4.6,0,1)
 tuned('brass',G(V+'Brass/Tenor Trombone/sus/*.wav'),3.2,0,1)
+tuned('sax',[f for f in G('karoryfer.weresax/Samples/alto/*_rr1_cnd.wav') if re.search(r'/(a|c|eb|gb)b?\d_',f)],2.6,0,1,lambda f:int('_f_' in f),96)
 tuned('upright',G('karoryfer.meatbass/Samples/pizz/*vl3*.wav'),1.8,0,1)
 tuned('funk',G('karoryfer.growlybass/sustain/*_f_rr1.wav'),2.4,0,1)
 tuned('finger',G('electric-bass-YR/samples/finger/*.flac'),2.6,2,1)

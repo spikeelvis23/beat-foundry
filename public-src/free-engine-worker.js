@@ -14,7 +14,7 @@ const flipped = (src) => { const n = Math.floor(src.length / 4); const out = new
 self.onmessage = async ({ data }) => {
   if (data.sounds) { waiting?.(data.sounds); return; }
   try {
-    const { config, slots, action = 'master', gain } = data; const four = config.sound === 4; const plan = (four ? f4Plan : f3Plan)(config, slots);
+    const { config, slots, action = 'master', gain } = data; if (config.sound === 4) throw Error('This beat came from the first 4.0 test. Your WAV is safe. Make a new beat to get matching stems.'); const four = config.sound === 5; const plan = (four ? f4Plan : f3Plan)(config, slots);
     if (four) Object.assign(f4Bank, await askForSounds(plan.needs));
     const info = (four ? f4Info : f3Info)(plan);
     if (action === 'stems') {
